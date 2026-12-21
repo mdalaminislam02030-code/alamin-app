@@ -1,10 +1,8 @@
 name: Build APK
- 
 on:
   workflow_dispatch:
   push:
     branches: [main]
- 
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,22 +10,18 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
- 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
- 
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
- 
       - name: Create Android project
         run: |
           test -f google-services.json || (echo "google-services.json ফাইলটি রিপোজিটরিতে নেই" && exit 1)
           mkdir -p app/src/main/java/com/wnapp/id179772055
           cp google-services.json app/google-services.json
- 
           cat > settings.gradle <<'EOF'
           pluginManagement {
               repositories {
@@ -46,19 +40,16 @@ jobs:
           rootProject.name = "AlAminTractor"
           include ':app'
           EOF
- 
           cat > build.gradle <<'EOF'
           plugins {
               id 'com.android.application' version '8.5.2' apply false
               id 'com.google.gms.google-services' version '4.4.2' apply false
           }
           EOF
- 
           cat > gradle.properties <<'EOF'
           android.useAndroidX=true
           org.gradle.jvmargs=-Xmx2g
           EOF
- 
           cat > app/build.gradle <<'EOF'
           plugins {
               id 'com.android.application'
@@ -83,31 +74,12 @@ jobs:
               implementation 'com.google.firebase:firebase-messaging:24.0.0'
           }
           EOF
- 
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-              <application
-                  android:label="Al Amin Tractor"
-                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:configChanges="orientation|screenSize|keyboardHidden">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"> <uses-permission android:name="android.permission.INTERNET" /> <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> <application android:label="Al Amin Tractor" android:theme="@android:style/Theme.Material.Light.NoActionBar"> <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden"> <intent-filter> <action android:name="android.intent.action.MAIN" /> <category android:name="android.intent.category.LAUNCHER" /> </intent-filter> </activity> </application> </manifest>
           EOF
- 
           cat > app/src/main/java/com/wnapp/id179772055/MainActivity.java <<'EOF'
           package com.wnapp.id179772055;
- 
           import android.Manifest;
           import android.app.Activity;
           import android.content.Intent;
@@ -125,23 +97,19 @@ jobs:
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
- 
           public class MainActivity extends Activity {
               private static final String SITE_URL = "https://alamin-tractor-dpmudo6wlp53.edgeone.dev/";
               private WebView webView;
- 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   webView = new WebView(this);
                   setContentView(webView);
- 
                   LinearLayout loading = new LinearLayout(this);
                   loading.setOrientation(LinearLayout.VERTICAL);
                   loading.setGravity(Gravity.CENTER);
                   loading.setBackgroundColor(Color.WHITE);
                   loading.setClickable(true);
- 
                   int imageId = getResources().getIdentifier("loading_image", "drawable", getPackageName());
                   if (imageId != 0) {
                       ImageView image = new ImageView(this);
@@ -150,7 +118,6 @@ jobs:
                       int size = (int) (200 * getResources().getDisplayMetrics().density);
                       loading.addView(image, new LinearLayout.LayoutParams(size, size));
                   }
- 
                   TextView title = new TextView(this);
                   title.setText("Al Amin Tractor");
                   title.setTextSize(26);
@@ -159,21 +126,17 @@ jobs:
                   title.setPadding(0, 0, 0, 48);
                   loading.addView(title);
                   loading.addView(new ProgressBar(this));
- 
                   addContentView(loading, new FrameLayout.LayoutParams(
                           FrameLayout.LayoutParams.MATCH_PARENT,
                           FrameLayout.LayoutParams.MATCH_PARENT));
- 
                   WebSettings s = webView.getSettings();
                   s.setJavaScriptEnabled(true);
                   s.setDomStorageEnabled(true);
- 
                   webView.setWebViewClient(new WebViewClient() {
                       @Override
                       public void onPageFinished(WebView view, String url) {
                           loading.postDelayed(() -> loading.setVisibility(View.GONE), 5000);
                       }
- 
                       @Override
                       public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                           String u = request.getUrl().toString();
@@ -188,18 +151,15 @@ jobs:
                           return true;
                       }
                   });
- 
                   if (savedInstanceState == null) {
                       webView.loadUrl(SITE_URL);
                   } else {
                       webView.restoreState(savedInstanceState);
                   }
- 
                   if (Build.VERSION.SDK_INT >= 33) {
                       requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
                   }
               }
- 
               @Override
               public void onBackPressed() {
                   if (webView.canGoBack()) {
@@ -208,7 +168,6 @@ jobs:
                       super.onBackPressed();
                   }
               }
- 
               @Override
               protected void onSaveInstanceState(Bundle outState) {
                   super.onSaveInstanceState(outState);
@@ -216,7 +175,6 @@ jobs:
               }
           }
           EOF
- 
       - name: Add app icon
         run: |
           ICON=$(ls icon.png icon.jpg icon.jpeg 2>/dev/null | head -n1)
@@ -226,7 +184,6 @@ jobs:
             convert "$ICON" -auto-orient -gravity center -resize '192x192^' -extent 192x192 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
             sed -i 's|android:label="Al Amin Tractor"|android:label="Al Amin Tractor" android:icon="@mipmap/ic_launcher"|' app/src/main/AndroidManifest.xml
           fi
- 
       - name: Add loading image
         run: |
           IMG=$(ls loading.png loading.jpg loading.jpeg icon.png icon.jpg icon.jpeg 2>/dev/null | head -n1)
@@ -235,7 +192,6 @@ jobs:
             command -v convert >/dev/null || (sudo apt-get update && sudo apt-get install -y imagemagick)
             convert "$IMG" -auto-orient -resize '800x800>' app/src/main/res/drawable-nodpi/loading_image.png
           fi
- 
       - name: Build debug APK
         run: |
           for i in 1 2 3 4; do
@@ -244,14 +200,11 @@ jobs:
             sleep 60
           done
           exit 1
- 
       - uses: actions/upload-artifact@v4
         with:
           name: AlAminTractor-APK
           path: app/build/outputs/apk/debug/app-debug.apk
- 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
           files: app/build/outputs/apk/debug/app-debug.apk
- 
