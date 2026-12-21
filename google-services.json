@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "680256810482",
+    "project_id": "al-amin-35b73",
+    "storage_bucket": "al-amin-35b73.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680256810482:android:9c2d1670631c9d51260f6b",
+        "android_client_info": {
+          "package_name": "com.wnapp.id179772055"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa7i6SjdwRUm76mtxboeTYlZz9dnCErG8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680256810482:android:1c31b1c68a88d130260f6b",
+        "android_client_info": {
+          "package_name": "com.wnapp.id1797723998424"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa7i6SjdwRUm76mtxboeTYlZz9dnCErG8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
