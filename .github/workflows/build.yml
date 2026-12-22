@@ -22,6 +22,7 @@ jobs:
           test -f google-services.json || (echo "google-services.json ফাইলটি রিপোজিটরিতে নেই" && exit 1)
           mkdir -p app/src/main/java/com/wnapp/id179772055
           cp google-services.json app/google-services.json
+          echo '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' | base64 -d > app/alamin.p12
           cat > settings.gradle <<'EOF'
           pluginManagement {
               repositories {
@@ -64,6 +65,15 @@ jobs:
                   targetSdk 34
                   versionCode 1
                   versionName '1.0'
+              }
+              signingConfigs {
+                  debug {
+                      storeFile file('alamin.p12')
+                      storeType 'pkcs12'
+                      storePassword 'alamin123'
+                      keyAlias 'alamin'
+                      keyPassword 'alamin123'
+                  }
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -178,6 +188,8 @@ jobs:
                       webView.restoreState(savedInstanceState);
                   }
                   setupNotifications();
+                  FirebaseMessaging.getInstance().getToken().addOnSuccessListener(
+                          t -> AppMessagingService.register(getApplicationContext(), t));
               }
               private void buildLoadingScreen() {
                   getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
@@ -198,9 +210,9 @@ jobs:
                   if (videoId != 0) {
                       DisplayMetrics dm = new DisplayMetrics();
                       getWindowManager().getDefaultDisplay().getRealMetrics(dm);
-                      float scale = Math.max(dm.widthPixels / 720f, dm.heightPixels / 1200f);
+                      float scale = Math.min(dm.widthPixels / 720f, dm.heightPixels / 1600f);
                       int vw = Math.round(720 * scale);
-                      int vh = Math.round(1200 * scale);
+                      int vh = Math.round(1600 * scale);
                       video.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + videoId));
                       video.setOnPreparedListener(mp -> {
                           mp.setLooping(false);
@@ -238,13 +250,7 @@ jobs:
                   title.setTextColor(Color.WHITE);
                   title.setGravity(Gravity.CENTER);
                   title.setShadowLayer(12, 0, 0, Color.BLACK);
-                  if (videoId != 0) {
-                      title.setPadding(24, 120, 24, 0);
-                      loading.addView(title, new FrameLayout.LayoutParams(
-                              FrameLayout.LayoutParams.MATCH_PARENT,
-                              FrameLayout.LayoutParams.WRAP_CONTENT,
-                              Gravity.TOP));
-                  } else {
+                  if (videoId == 0) {
                       LinearLayout bottom = new LinearLayout(this);
                       bottom.setOrientation(LinearLayout.VERTICAL);
                       bottom.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -317,34 +323,77 @@ jobs:
           import android.app.NotificationChannel;
           import android.app.NotificationManager;
           import android.app.PendingIntent;
+          import android.content.Context;
           import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.graphics.Bitmap;
+          import android.graphics.BitmapFactory;
           import android.os.Build;
+          import android.util.Base64;
           import com.google.firebase.messaging.FirebaseMessagingService;
           import com.google.firebase.messaging.RemoteMessage;
+          import java.io.ByteArrayOutputStream;
+          import java.io.InputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
           import java.util.Map;
+          import java.util.UUID;
+          import org.json.JSONObject;
+          import org.json.JSONTokener;
           public class AppMessagingService extends FirebaseMessagingService {
               private static final String CHANNEL_ID = "alamin_default";
+              private static final String ROOT = "https://al-amin-35a0d-default-rtdb.firebaseio.com/";
+              // এই ফোনকে স্ক্রিপ্টের তালিকায় (AlAminPushTokens) নিবন্ধন করে
+              static void register(Context c, String token) {
+                  SharedPreferences sp = c.getSharedPreferences("push", Context.MODE_PRIVATE);
+                  String id = sp.getString("id", null);
+                  if (id == null) {
+                      id = "android_" + UUID.randomUUID().toString().replace("-", "");
+                      sp.edit().putString("id", id).apply();
+                  }
+                  final String url = ROOT + "AlAminPushTokens/" + id + ".json";
+                  new Thread(() -> {
+                      try {
+                          String json = new JSONObject().put("token", token).put("origin", "android-app").toString();
+                          HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+                          h.setRequestMethod("PUT");
+                          h.setDoOutput(true);
+                          h.setConnectTimeout(10000);
+                          h.setRequestProperty("Content-Type", "application/json");
+                          h.getOutputStream().write(json.getBytes("UTF-8"));
+                          android.util.Log.i("Push", "register " + h.getResponseCode());
+                          h.disconnect();
+                      } catch (Exception e) {
+                          android.util.Log.e("Push", "register", e);
+                      }
+                  }).start();
+              }
+              @Override
+              public void onNewToken(String token) {
+                  register(getApplicationContext(), token);
+              }
               @Override
               public void onMessageReceived(RemoteMessage message) {
-                  String title = null;
-                  String body = null;
-                  if (message.getNotification() != null) {
-                      title = message.getNotification().getTitle();
-                      body = message.getNotification().getBody();
-                  }
                   Map<String, String> data = message.getData();
-                  if (title == null && data.get("title") != null) {
-                      title = data.get("title");
+                  String title = data.get("title");
+                  String body = data.get("body");
+                  if (message.getNotification() != null) {
+                      if (title == null) title = message.getNotification().getTitle();
+                      if (body == null) body = message.getNotification().getBody();
                   }
-                  if (body == null && data.get("body") != null) {
-                      body = data.get("body");
+                  if (title == null && body == null) return;
+                  if (title == null) title = "আল-আমীন ট্রাক্টর সার্ভিস";
+                  String key = data.get("key");
+                  boolean farmer = key != null && !key.isEmpty();
+                  int id = farmer ? key.hashCode() : (int) (System.currentTimeMillis() & 0x7fffffff);
+                  // আগে লেখাটা দেখায়, যাতে ছবি আসতে দেরি হলেও বার্তা না হারায়
+                  show(id, title, body, null);
+                  if (farmer) {
+                      Bitmap pic = photo(key);
+                      if (pic != null) show(id, title, body, pic);
                   }
-                  if (title == null && body == null) {
-                      return;
-                  }
-                  if (title == null) {
-                      title = "Al Amin Tractor";
-                  }
+              }
+              private void show(int id, String title, String body, Bitmap pic) {
                   NotificationManager nm = getSystemService(NotificationManager.class);
                   Notification.Builder b;
                   if (Build.VERSION.SDK_INT >= 26) {
@@ -355,20 +404,45 @@ jobs:
                       b = new Notification.Builder(this).setPriority(Notification.PRIORITY_HIGH);
                   }
                   int icon = getApplicationInfo().icon;
-                  if (icon == 0) {
-                      icon = android.R.drawable.ic_dialog_info;
-                  }
                   Intent open = new Intent(this, MainActivity.class);
                   open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                  PendingIntent pi = PendingIntent.getActivity(
-                          this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                  b.setSmallIcon(icon)
+                  b.setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
                           .setContentTitle(title)
                           .setContentText(body)
                           .setStyle(new Notification.BigTextStyle().bigText(body))
-                          .setContentIntent(pi)
+                          .setContentIntent(PendingIntent.getActivity(this, 0, open,
+                                  PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
                           .setAutoCancel(true);
-                  nm.notify((int) (System.currentTimeMillis() & 0x7fffffff), b.build());
+                  if (pic != null) b.setLargeIcon(pic).setOnlyAlertOnce(true);
+                  nm.notify(id, b.build());
+              }
+              private Bitmap photo(String key) {
+                  try {
+                      URL url = new URL(ROOT + "AlAminTractorServiceData/customers/"
+                              + android.net.Uri.encode(key) + "/profilePic.json");
+                      HttpURLConnection h = (HttpURLConnection) url.openConnection();
+                      h.setConnectTimeout(5000);
+                      h.setReadTimeout(8000);
+                      ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                      try (InputStream in = h.getInputStream()) {
+                          byte[] chunk = new byte[8192];
+                          int n;
+                          while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+                      }
+                      Object value = new JSONTokener(buf.toString("UTF-8")).nextValue();
+                      if (!(value instanceof String) || !((String) value).startsWith("data:image")) return null;
+                      String s = (String) value;
+                      byte[] raw = Base64.decode(s.substring(s.indexOf(',') + 1), Base64.DEFAULT);
+                      BitmapFactory.Options o = new BitmapFactory.Options();
+                      o.inJustDecodeBounds = true;
+                      BitmapFactory.decodeByteArray(raw, 0, raw.length, o);
+                      o.inSampleSize = 1;
+                      while (Math.max(o.outWidth, o.outHeight) / o.inSampleSize > 512) o.inSampleSize *= 2;
+                      o.inJustDecodeBounds = false;
+                      return BitmapFactory.decodeByteArray(raw, 0, raw.length, o);
+                  } catch (Exception e) {
+                      return null;
+                  }
               }
           }
           EOF
