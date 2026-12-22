@@ -133,6 +133,8 @@ jobs:
           import android.view.View;
           import android.view.WindowManager;
           import android.webkit.WebResourceRequest;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
@@ -141,6 +143,16 @@ jobs:
           import android.widget.LinearLayout;
           import android.widget.ProgressBar;
           import android.widget.TextView;
+          import android.widget.Toast;
+          import java.io.File;
+          import java.io.FileInputStream;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+          import java.io.OutputStream;
+          import java.text.SimpleDateFormat;
+          import java.util.Date;
+          import java.util.Locale;
+          import org.json.JSONTokener;
           import android.widget.VideoView;
           import com.google.firebase.messaging.FirebaseMessaging;
           public class MainActivity extends Activity {
@@ -152,6 +164,9 @@ jobs:
               private boolean pageDone = false;
               private boolean videoDone = false;
               private boolean hidden = false;
+              private static final int SAVE_BACKUP = 41;
+              private static final int PICK_FILE = 42;
+              private ValueCallback<Uri[]> filePicker;
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
@@ -166,11 +181,18 @@ jobs:
                       @Override
                       public void onPageFinished(WebView view, String url) {
                           pageDone = true;
+                          // ওয়েবসাইটের ব্যাকআপ বাটনকে অ্যাপের সেভ ব্যবস্থার সাথে যুক্ত করে
+                          view.evaluateJavascript(
+                                  "window.exportBackup=function(){location.href='alaminbackup://save';};", null);
                           tryHide();
                       }
                       @Override
                       public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                           String u = request.getUrl().toString();
+                          if (u.startsWith("alaminbackup:")) {
+                              if (view.getUrl() != null && view.getUrl().startsWith(SITE_URL)) startBackup();
+                              return true;
+                          }
                           if (u.startsWith("http://") || u.startsWith("https://")) {
                               return false;
                           }
@@ -178,6 +200,22 @@ jobs:
                               startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()));
                           } catch (Exception e) {
                               // no app to handle this link
+                          }
+                          return true;
+                      }
+                  });
+                  // ফাইল বাছাই (রিস্টোর, ছবি) এবং ওয়েবসাইটের alert/confirm বক্স চালু করে
+                  webView.setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                              FileChooserParams params) {
+                          if (filePicker != null) filePicker.onReceiveValue(null);
+                          filePicker = callback;
+                          try {
+                              startActivityForResult(params.createIntent(), PICK_FILE);
+                          } catch (Exception e) {
+                              filePicker = null;
+                              return false;
                           }
                           return true;
                       }
@@ -190,6 +228,46 @@ jobs:
                   setupNotifications();
                   FirebaseMessaging.getInstance().getToken().addOnSuccessListener(
                           t -> AppMessagingService.register(getApplicationContext(), t));
+              }
+              private File backupTemp() {
+                  return new File(getCacheDir(), "backup.json");
+              }
+              private void startBackup() {
+                  webView.evaluateJavascript("JSON.stringify(appData)", value -> {
+                      try {
+                          Object data = new JSONTokener(value).nextValue();
+                          if (!(data instanceof String)) throw new IllegalStateException("no data");
+                          try (OutputStream out = new FileOutputStream(backupTemp())) {
+                              out.write(((String) data).getBytes("UTF-8"));
+                          }
+                          String day = new SimpleDateFormat("yyyy-MM-dd_HH-mm", Locale.US).format(new Date());
+                          Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                          save.addCategory(Intent.CATEGORY_OPENABLE);
+                          save.setType("application/json");
+                          save.putExtra(Intent.EXTRA_TITLE, "Al_Amin_Backup_" + day + ".json");
+                          startActivityForResult(save, SAVE_BACKUP);
+                      } catch (Exception e) {
+                          Toast.makeText(this, "ব্যাকআপ তৈরি করা যায়নি", Toast.LENGTH_LONG).show();
+                      }
+                  });
+              }
+              @Override
+              protected void onActivityResult(int request, int result, Intent data) {
+                  super.onActivityResult(request, result, data);
+                  if (request == PICK_FILE && filePicker != null) {
+                      filePicker.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+                      filePicker = null;
+                  } else if (request == SAVE_BACKUP && result == RESULT_OK && data != null && data.getData() != null) {
+                      try (InputStream in = new FileInputStream(backupTemp());
+                              OutputStream out = getContentResolver().openOutputStream(data.getData())) {
+                          byte[] chunk = new byte[8192];
+                          int n;
+                          while ((n = in.read(chunk)) > 0) out.write(chunk, 0, n);
+                          Toast.makeText(this, "ব্যাকআপ সেভ হয়েছে", Toast.LENGTH_LONG).show();
+                      } catch (Exception e) {
+                          Toast.makeText(this, "ব্যাকআপ সেভ করা যায়নি", Toast.LENGTH_LONG).show();
+                      }
+                  }
               }
               private void buildLoadingScreen() {
                   getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
