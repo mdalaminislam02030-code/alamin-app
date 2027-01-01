@@ -181,6 +181,7 @@ jobs:
                       @Override
                       public void onPageFinished(WebView view, String url) {
                           pageDone = true;
+                          view.postDelayed(() -> saveLogin(), 5000);
                           // ওয়েবসাইটের ব্যাকআপ বাটনকে অ্যাপের সেভ ব্যবস্থার সাথে যুক্ত করে
                           view.evaluateJavascript(
                                   "window.exportBackup=function(){location.href='alaminbackup://save';};", null);
@@ -226,8 +227,20 @@ jobs:
                       webView.restoreState(savedInstanceState);
                   }
                   setupNotifications();
-                  FirebaseMessaging.getInstance().getToken().addOnSuccessListener(
-                          t -> AppMessagingService.register(getApplicationContext(), t));
+              }
+              // ওয়েবসাইটের লগইনটা মনে রাখে, যাতে অ্যাপ বন্ধ থাকলেও ছবি আনা যায়
+              private void saveLogin() {
+                  String js = "(function(){try{var u=firebase.auth().currentUser;"
+                          + "return u?u.refreshToken+' '+firebase.app().options.apiKey:'';}catch(e){return '';}})()";
+                  webView.evaluateJavascript(js, value -> {
+                      String[] part = value.replace("\"", "").split(" ");
+                      if (part.length == 2) {
+                          getSharedPreferences("push", MODE_PRIVATE).edit()
+                                  .putString("refresh", part[0]).putString("apiKey", part[1]).apply();
+                      }
+                      FirebaseMessaging.getInstance().getToken().addOnSuccessListener(
+                              t -> AppMessagingService.register(getApplicationContext(), t));
+                  });
               }
               private File backupTemp() {
                   return new File(getCacheDir(), "backup.json");
@@ -341,6 +354,11 @@ jobs:
                               FrameLayout.LayoutParams.WRAP_CONTENT,
                               Gravity.BOTTOM));
                   }
+                  loading.postDelayed(() -> {
+                      videoDone = true;
+                      pageDone = true;
+                      tryHide();
+                  }, 13000);
                   addContentView(loading, new FrameLayout.LayoutParams(
                           FrameLayout.LayoutParams.MATCH_PARENT,
                           FrameLayout.LayoutParams.MATCH_PARENT));
@@ -350,7 +368,7 @@ jobs:
                       return;
                   }
                   hidden = true;
-                  video.stopPlayback();
+                  if (video != null) video.stopPlayback();
                   loading.setVisibility(View.GONE);
                   getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
                   getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
@@ -421,6 +439,31 @@ jobs:
           public class AppMessagingService extends FirebaseMessagingService {
               private static final String CHANNEL_ID = "alamin_default";
               private static final String ROOT = "https://al-amin-35a0d-default-rtdb.firebaseio.com/";
+              // সংরক্ষিত লগইন থেকে ডাটাবেসের অনুমতি নেয় (নেটওয়ার্ক থ্রেডে ডাকতে হবে)
+              private static String auth(Context c) {
+                  try {
+                      SharedPreferences sp = c.getSharedPreferences("push", Context.MODE_PRIVATE);
+                      String refresh = sp.getString("refresh", null);
+                      if (refresh == null) return "";
+                      HttpURLConnection h = (HttpURLConnection) new URL(
+                              "https://securetoken.googleapis.com/v1/token?key=" + sp.getString("apiKey", "")).openConnection();
+                      h.setDoOutput(true);
+                      h.setConnectTimeout(8000);
+                      h.setReadTimeout(8000);
+                      String form = "grant_type=refresh_token&refresh_token=" + java.net.URLEncoder.encode(refresh, "UTF-8");
+                      h.getOutputStream().write(form.getBytes("UTF-8"));
+                      ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                      try (InputStream in = h.getInputStream()) {
+                          byte[] chunk = new byte[4096];
+                          int n;
+                          while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+                      }
+                      return "?auth=" + new JSONObject(buf.toString("UTF-8")).getString("id_token");
+                  } catch (Exception e) {
+                      android.util.Log.e("Push", "auth", e);
+                      return "";
+                  }
+              }
               // এই ফোনকে স্ক্রিপ্টের তালিকায় (AlAminPushTokens) নিবন্ধন করে
               static void register(Context c, String token) {
                   SharedPreferences sp = c.getSharedPreferences("push", Context.MODE_PRIVATE);
@@ -429,11 +472,11 @@ jobs:
                       id = "android_" + UUID.randomUUID().toString().replace("-", "");
                       sp.edit().putString("id", id).apply();
                   }
-                  final String url = ROOT + "AlAminPushTokens/" + id + ".json";
+                  final String base = ROOT + "AlAminPushTokens/" + id + ".json";
                   new Thread(() -> {
                       try {
                           String json = new JSONObject().put("token", token).put("origin", "android-app").toString();
-                          HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+                          HttpURLConnection h = (HttpURLConnection) new URL(base + auth(c)).openConnection();
                           h.setRequestMethod("PUT");
                           h.setDoOutput(true);
                           h.setConnectTimeout(10000);
@@ -497,7 +540,7 @@ jobs:
               private Bitmap photo(String key) {
                   try {
                       URL url = new URL(ROOT + "AlAminTractorServiceData/customers/"
-                              + android.net.Uri.encode(key) + "/profilePic.json");
+                              + android.net.Uri.encode(key) + "/profilePic.json" + auth(this));
                       HttpURLConnection h = (HttpURLConnection) url.openConnection();
                       h.setConnectTimeout(5000);
                       h.setReadTimeout(8000);
