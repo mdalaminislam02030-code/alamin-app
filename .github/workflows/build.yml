@@ -22,6 +22,16 @@ jobs:
           test -f google-services.json || (echo "google-services.json ফাইলটি রিপোজিটরিতে নেই" && exit 1)
           mkdir -p app/src/main/java/com/wnapp/id179772055
           cp google-services.json app/google-services.json
+          mkdir -p app/src/main/res/values
+          cat > app/src/main/res/values/styles.xml <<'EOF'
+          <resources>
+              <style name="LaunchTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+                  <item name="android:windowBackground">@android:color/transparent</item>
+                  <item name="android:windowIsTranslucent">true</item>
+                  <item name="android:windowFullscreen">true</item>
+              </style>
+          </resources>
+          EOF
           echo 'MIIKDAIBAzCCCcIGCSqGSIb3DQEHAaCCCbMEggmvMIIJqzCCBAIGCSqGSIb3DQEHBqCCA/MwggPvAgEAMIID6AYJKoZIhvcNAQcBMFcGCSqGSIb3DQEFDTBKMCkGCSqGSIb3DQEFDDAcBAhgKUsF8PXZFgICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEOU8Zr45uDISiqLpQp8GPPWAggOAt5zDFQbkX6IHoToyZOaFmeS75NyWV1QqPQ4o5GKStlsOuwQGKJnGTFFNBcd3Jks30DoifUEsErsBB+JK9iCtA0/wHSrZ7f8DzESki5r/Tefq51D0TRRBzzOkmB6MWNPh8zLvQOKoih0vJ3v4x2cXMUkgak6E+bSavJYw8WVVPkWLmMoLRmNhB9zsFHiiIKuU3vEF3iY/Mfx4geWpPo93z8BRIcdOKIcTmDsbHVhq9EsXou4jfSrCPP9zorliU+psF268xRpRHssSQKOYJLHK5KnKzmGvKdAaEBa6VTcCyYeHjY+xre3N7mhk3izXsEdxxMIsuCMVdAIua/gmP/+qLiye59pZ0qdwlE3nfdQeVYz0ZNUiOk5HRtd0dAi+mGT3L8xdAz5bXwpQ+BGDJw4GXGsHU5Zp5W5rRiZpcHRdXzELh7vYk+8tVaU3beQYRWwszXRMT2vUpjxabTbGWsCzYV3OrVybAi1NmLgWLcjSSvkitF2T8x/YR/p5BPVlHKHATFIXEyOktqXpAPQXzjYdej2u53a9ZVo8iXKsbPXhkassVj+TmlMmPP9400M6j9go2pyEj4ba3wcPDSSrAVFUZy1DZ1CugPtXBxgIoayv1bJLJhr2bGXRo9fhCwejhABPAzh+cJz2q6kjr/hFlxTdc2XFKeOsaYPP9cfW9QXPTyiFeNQH/LuFSgOIWXUn13qZKYbc3g7XHjARvspWK6vrvGcWmBRnK2Lq4IHWwWdEqk52e6lozvOJ4hmWepqnbQ0LExh9ryJ62eYGG9sGnDpY4GVWEc40mJFRLBljxQiyNPHmcJTE4B2aPAxqoqtGEO9pDQtkMWLP5Qe40rfjeohz0avLTfH3WIfehExa9ECqmTVsqsz+EDDD2+zUQK7muPXtSciyRolC3BTx+Ie30qtRphrjgFxQ0YEEjofJTQriyDHBc+kjZttd2RWTTmcp+D4o+aRNO7opIsmhQVc/LJX9zhDQ97NdubkPVxeA9HUDi/dwupVTHsXJQQIxukKSESsPSdj4yGAHjJedjHo/E/CLV0gOmmw9YP+LuL/VsU2jakXkkWNnzfYmkssbNkpAEd4wNpBEHLKD/a6FTPwYN+TBc/bSNUBUo14EvvU09WKiAtPlb2lLxBsv1VcnP58PNt2sAZUwgilsAp3Vy9JdiMd6PDagFBBecvgadHhRepKlRQMwggWhBgkqhkiG9w0BBwGgggWSBIIFjjCCBYowggWGBgsqhkiG9w0BDAoBAqCCBTEwggUtMFcGCSqGSIb3DQEFDTBKMCkGCSqGSIb3DQEFDDAcBAhmLiECJVyZvQICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEAedf091NXioOJJw4mcaUsoEggTQhEBs3WgOMZx3xB8Fgg489x2D0Lnw9FGF9ZiPPTsVQEZZ9UAgncvUxrx5N1L1t0/qSZ01bdsdzYMEecAXTQrIrFOT4XqN+/15icEvphvXNaOYEH2eO+7jo+2Adhsbg7ywdtN/F+R7Lit3FxxYwxWnQvT7M9oqOFEPIrS+U0idd3LJzsnMXWCGH70LXY9iFRLJlPqF/T8tlMvl4cCKgkgEKqi3i4OEfn9Uy5bzt6XZBoogWStanchVZ2Mw9F+VM1R193vZ0499aAHJZvsnvIC4eUH/j4btj6y+bm8yYv7i9Ej2DF3aIQ3/wFGXuTTW72jzTsPwBg9W657B7lV31xkr8G/VHTJGzoHym+01rY1iceFrci9zLUKmbj4AM4cpogBMvqV1cL3+KkE1Z/2Ii0VpwWSDfeY8AXAtx5kPEmZEAX7IFpPZPLd/Dpex5toknRs9pieWVROhauXfVBp7Lgh6w3+P6S5OvxzzyTOLLjeN66MrFY+e3/EKEsQ745a1FU1YUa6mXCmzL7xE7FejGCtfXhS78bEAHxsujup25zQEbJU16/FgvvnVXQCv6u0vJPrTUuPnqYOqFGLFFp110SCsetHIcBtZktYEdcJ6HsbiXRaNO//L2chz6N4YqcopLvUVFkMpOmc1xvLYpD/x9Cm0zIg0mcJ+5GSCjglWkSqLjYbSAl1W+fhsU/ARk78Mn1l0svy8DFRNnY0b6XK8pmriCfNkED08YJ8cjcoOJzA3O4McT7cRWkvDmO6CWIts2DEyPR7iV5lQ+qNLSqFZvDgTBYU9aAnrWwgHsvt6gXAMMqkOGZK1LGdtA6ZodpsoawwOkFk5VfOutbBm09p8UF2X5JBt5SOrmBTPDCQ1CQkNyixyw8vJrr/kJq4FvubAI/GIhrtp7prWBVFFGgZMtHkNklN3uXWNTJT5m/1vFRE6cf84eBoWZjjmIZHAzZzkeZRcaSULdKUlXGfq9TcgmCYVc7AvRp6Itq1t1ahvDMScAVd+l1Rfpb3zWkb1aTLlUSEdrYAvBuMXWRjkip8bw23J/I7CT7Oc/chf/LiUcGtJNH3O58DsOqu1VvkpvUcgRe6tW8a96+pnUeNI++3zeSb4T4nmQ8Smm+7OwWbDSLY5Oq3dhrxAQfFin0YMAcHGrHJDXa8A6cVbYc7EJXNNxomWYSn96Jho4VxHu3OTAKxdS3up1JwOzd2sg3929h/25JbqKN7FIrIperPpH9obZ2yWE68Cfa9lWGWaPsYjbBWU9gGEvaYVrOxKEGm9cosrKYOulkQCtzNu1P/wV72jRCakBI9i2fZJojtJdEgtrMa6jFrkKFOlkQnrWqEO2W0pdhG0X94G3MGTFnZoDgLSPocALF4WQckm+1mOlY8jA8wksyssY7ssyjxFNcXc7MJkwTcDl0o3by4D74JjWBeaaMd7cEOAcD1+ev4umTtjeZflIedSrSGbWn+4nUJJN3TCnWQmjyxwcqqWPROFMdIaxoXobZag7E+YFBE2WSoekqN+wjgo7p/h2MDskVmx+6E2kd8MsHaP0icTW6rc9g2k9boqTaKuJKohSCpBVtWlZppO/E3fgdft3Z353RXTPufgfs+bKYJWVqWv1aLVR6uyeIFqB+ob7AmVRjxEGBQWijY2LzsxQjAbBgkqhkiG9w0BCRQxDh4MAGEAbABhAG0AaQBuMCMGCSqGSIb3DQEJFTEWBBQTKPkXuE6+Sx507QsBNBfIumZwzTBBMDEwDQYJYIZIAWUDBAIBBQAEIKN/V9jWBmzhAirdd/W0kZSe64aFGgWbv9Krk90QhBLlBAgACeuAW2UcqgICCAA=' | base64 -d > app/alamin.p12
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -91,7 +101,7 @@ jobs:
               <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
               <application
                   android:label="Al Amin Tractor"
-                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  android:theme="@style/LaunchTheme">
                   <meta-data
                       android:name="com.google.firebase.messaging.default_notification_channel_id"
                       android:value="alamin_default" />
@@ -293,7 +303,7 @@ jobs:
                           | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                           | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
                   loading = new FrameLayout(this);
-                  loading.setBackgroundColor(Color.BLACK);
+                  loading.setBackgroundColor(Color.WHITE);
                   loading.setClickable(true);
                   int imageId = getResources().getIdentifier("loading_image", "drawable", getPackageName());
                   int videoId = getResources().getIdentifier("loading_video", "raw", getPackageName());
@@ -305,7 +315,18 @@ jobs:
                       int vw = Math.round(720 * scale);
                       int vh = Math.round(1600 * scale);
                       video.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + videoId));
-                      video.setOnPreparedListener(mp -> {
+                      // ভিডিওর প্রথম ছবি আসার আগ পর্যন্ত পুরো পর্দা স্বচ্ছ থাকে
+                  video.setZOrderOnTop(true);
+                  video.getHolder().setFormat(android.graphics.PixelFormat.TRANSPARENT);
+                  loading.setBackgroundColor(Color.TRANSPARENT);
+                  webView.setVisibility(View.INVISIBLE);
+                  video.setOnPreparedListener(mp -> {
+                      mp.setOnInfoListener((player, what, extra) -> {
+                          if (what == android.media.MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START) {
+                              loading.setBackgroundColor(Color.WHITE);
+                          }
+                          return false;
+                      });
                           mp.setLooping(false);
                           mp.setVolume(0f, 0f);
                       });
@@ -314,6 +335,7 @@ jobs:
                           tryHide();
                       });
                       video.setOnErrorListener((mp, what, extra) -> {
+                      loading.setBackgroundColor(Color.WHITE);
                           videoDone = true;
                           tryHide();
                           return true;
@@ -368,6 +390,7 @@ jobs:
                       return;
                   }
                   hidden = true;
+                  webView.setVisibility(View.VISIBLE);
                   if (video != null) video.stopPlayback();
                   loading.setVisibility(View.GONE);
                   getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
