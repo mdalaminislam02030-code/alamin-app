@@ -192,6 +192,11 @@ jobs:
                       public void onPageFinished(WebView view, String url) {
                           pageDone = true;
                           view.postDelayed(() -> saveLogin(), 5000);
+                          // স্ক্রল মসৃণ রাখতে ভারী ঝাপসা ইফেক্ট বন্ধ করে (শুধু অ্যাপে, ওয়েবসাইট বদলায় না)
+                          view.evaluateJavascript(
+                                  "(function(){var s=document.createElement('style');s.textContent="
+                                  + "'*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"
+                                  + "body{background-attachment:scroll!important}';document.head.appendChild(s);})()", null);
                           // ওয়েবসাইটের ব্যাকআপ বাটনকে অ্যাপের সেভ ব্যবস্থার সাথে যুক্ত করে
                           view.evaluateJavascript(
                                   "window.exportBackup=function(){location.href='alaminbackup://save';};", null);
